@@ -1,0 +1,115 @@
+<%- include("partials/header") %>
+
+<main class="booking-page section-padding">
+  <div class="container">
+    <div class="booking-shell mx-auto">
+      <p class="eyebrow text-primary">Appointment request</p>
+      <h1 class="h2 fw-bold mb-4"><%= confirmed ? "Booking confirmed" : "Book an appointment" %></h1>
+
+      <% if (errors.length) { %>
+        <div class="alert alert-danger" role="alert">
+          <ul class="mb-0"><% errors.forEach(error => { %><li><%= error %></li><% }) %></ul>
+        </div>
+      <% } %>
+
+      <% if (confirmed) { %>
+        <div class="alert alert-success">
+          Thank you, <strong><%= values.patientName %></strong>. Your appointment request is complete.
+        </div>
+        <div class="booking-summary">
+          <h2 class="h5">Booking summary</h2>
+          <dl class="summary-list mb-0">
+            <div><dt>Specialty</dt><dd><%= values.specialty %></dd></div>
+            <div><dt>Doctor</dt><dd><%= values.doctor %></dd></div>
+            <div><dt>Date</dt><dd><%= values.date %></dd></div>
+            <div><dt>Time</dt><dd><%= values.time %></dd></div>
+            <div><dt>Patient</dt><dd><%= values.patientName %></dd></div>
+            <div><dt>Phone</dt><dd><%= values.phone %></dd></div>
+            <div><dt>Email</dt><dd><%= values.email %></dd></div>
+          </dl>
+        </div>
+        <a class="btn btn-outline-primary mt-4" href="/booking">Make another booking</a>
+      <% } else { %>
+        <form id="bookingForm" method="post" action="/booking" novalidate>
+          <section class="booking-step" data-step="1">
+            <h2 class="h5"><span>1</span> Choose a specialty</h2>
+            <div class="choice-grid">
+              <% Object.keys(specialties).forEach(specialty => { %>
+                <label class="choice-card">
+                  <input type="radio" name="specialty" value="<%= specialty %>" required <%= values.specialty === specialty ? "checked" : "" %>>
+                  <span><%= specialty %></span>
+                </label>
+              <% }) %>
+            </div>
+          </section>
+
+          <section class="booking-step d-none" data-step="2">
+            <h2 class="h5"><span>2</span> Choose a doctor</h2>
+            <div id="doctorChoices" class="choice-grid"></div>
+          </section>
+
+          <section class="booking-step d-none" data-step="3">
+            <h2 class="h5"><span>3</span> Choose date and time</h2>
+            <div class="row g-3">
+              <div class="col-md-5">
+                <label class="form-label" for="bookingDate">Date</label>
+                <input class="form-control" id="bookingDate" name="date" type="date" required value="<%= values.date || "" %>">
+                <div class="form-text">Monday–Saturday only.</div>
+              </div>
+              <div class="col-md-7">
+                <label class="form-label">Time slot</label>
+                <div class="time-grid">
+                  <% timeSlots.forEach(time => { %>
+                    <label class="time-choice">
+                      <input type="radio" name="time" value="<%= time %>" required <%= values.time === time ? "checked" : "" %>>
+                      <span><%= time %></span>
+                    </label>
+                  <% }) %>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="booking-step d-none" data-step="4">
+            <h2 class="h5"><span>4</span> Patient details</h2>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="patientName">Patient name</label>
+                <input class="form-control" id="patientName" name="patientName" required minlength="2" value="<%= values.patientName || "" %>">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Phone</label>
+                <input class="form-control" id="phone" name="phone" type="tel" required value="<%= values.phone || "" %>">
+              </div>
+              <div class="col-md-12">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" name="email" type="email" required value="<%= values.email || "" %>">
+              </div>
+            </div>
+            <div class="booking-summary mt-4">
+              <h3 class="h5">Booking summary</h3>
+              <dl class="summary-list mb-0">
+                <div><dt>Specialty</dt><dd id="summarySpecialty">—</dd></div>
+                <div><dt>Doctor</dt><dd id="summaryDoctor">—</dd></div>
+                <div><dt>Date</dt><dd id="summaryDate">—</dd></div>
+                <div><dt>Time</dt><dd id="summaryTime">—</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <div class="booking-actions d-flex justify-content-between mt-4">
+            <button id="previousStep" class="btn btn-outline-primary d-none" type="button">Previous</button>
+            <button id="nextStep" class="btn btn-primary ms-auto" type="button">Next</button>
+            <button id="confirmBooking" class="btn btn-primary ms-auto d-none" type="submit">Confirm booking</button>
+          </div>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<script>
+  window.bookingData = <%- JSON.stringify(specialties) %>;
+</script>
+<script src="/js/booking.js"></script>
+<%- include("partials/footer") %>

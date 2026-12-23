@@ -1,0 +1,105 @@
+<%- include("partials/header") %>
+
+<main>
+  <section id="home" class="hero d-flex align-items-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-2">Medical Clinic · JLT, Dubai</p>
+          <h1 class="display-4 fw-bold mb-3"><%= clinicName %></h1>
+          <p class="lead mb-4"><%= tagline %></p>
+          <a class="btn btn-primary btn-lg px-4 hero-appointment-button" href="/booking">Book an appointment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specialties" class="section-padding">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <p class="eyebrow">Care for every need</p>
+        <h2 class="fw-bold">Our Specialties</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <article class="specialty-card h-100">
+            <i class="bi bi-heart-pulse specialty-icon" aria-hidden="true"></i>
+            <h3 class="h5">General Physician</h3>
+            <p>Complete primary care and everyday health support.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="specialty-card h-100">
+            <i class="bi bi-ear specialty-icon" aria-hidden="true"></i>
+            <h3 class="h5">ENT</h3>
+            <p>Expert care for ear, nose and throat conditions.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="specialty-card h-100">
+            <i class="bi bi-emoji-smile specialty-icon" aria-hidden="true"></i>
+            <h3 class="h5">Dentist</h3>
+            <p>Preventive and restorative dental care for all ages.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="specialty-card h-100">
+            <i class="bi bi-heart specialty-icon" aria-hidden="true"></i>
+            <h3 class="h5">Cardiologist</h3>
+            <p>Specialist diagnosis and care for heart health.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section-padding about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="about-mark text-center"><i class="bi bi-hospital"></i></div>
+        </div>
+        <div class="col-lg-7">
+          <p class="eyebrow">About Us</p>
+          <h2 class="fw-bold mb-4">Thoughtful care in JLT</h2>
+          <p class="mb-3">At <%= clinicName %>, our doctors provide attentive, patient-focused care in a welcoming and modern environment.</p>
+          <p class="mb-0">We combine clinical expertise with clear guidance, helping you and your family make confident decisions about your health.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="fw-bold">Contact</h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="contact-item h-100">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <h3 class="h5">Address</h3>
+            <p class="mb-0"><%= address %></p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="contact-item h-100">
+            <i class="bi bi-telephone" aria-hidden="true"></i>
+            <h3 class="h5">Phone</h3>
+            <p class="mb-0"><a href="tel:+97145550161"><%= phone %></a></p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="contact-item h-100">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <h3 class="h5">Hours</h3>
+            <p class="mb-0">Mon–Sat 9am–9pm<br>Closed Sunday</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

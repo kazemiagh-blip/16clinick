@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+<main class="auth-page section-padding">
+  <div class="container">
+    <div class="auth-shell mx-auto">
+      <h1 class="h2 fw-bold mb-4">Register</h1>
+      <% if (errors.length) { %>
+        <div class="alert alert-danger"><ul class="mb-0"><% errors.forEach(error => { %><li><%= error %></li><% }) %></ul></div>
+      <% } %>
+      <form method="post" action="/register">
+        <div class="mb-3">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-control" id="name" name="name" required minlength="2" value="<%= values.name || "" %>">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" id="email" name="email" type="email" required value="<%= values.email || "" %>">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" required minlength="8">
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Create account</button>
+      </form>
+      <p class="text-center mt-3 mb-0">Already have an account? <a href="/login">Login</a></p>
+    </div>
+  </div>
+</main>
+<%- include("partials/footer") %>

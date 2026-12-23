@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+<main class="section-padding">
+  <div class="container">
+    <h1 class="h2 fw-bold mb-4">My Appointments</h1>
+    <% if (!appointments.length) { %>
+      <div class="alert alert-info">You have no appointments yet.</div>
+      <a class="btn btn-primary" href="/booking">Book an appointment</a>
+    <% } else { %>
+      <div class="appointments-list">
+        <% appointments.forEach(appointment => { %>
+          <article class="appointment-row">
+            <div>
+              <h2 class="h5 mb-1"><%= appointment.specialty %> — <%= appointment.doctor %></h2>
+              <p class="mb-1"><strong>Date/time:</strong> <%= appointment.appointmentDateTime %></p>
+              <p class="mb-0"><strong>Status:</strong> <%= appointment.status %></p>
+            </div>
+            <% if (appointment.status !== "Cancelled") { %>
+              <form method="post" action="/my-appointments/<%= appointment.id %>/cancel">
+                <button class="btn btn-outline-danger" type="submit">Cancel</button>
+              </form>
+            <% } %>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</main>
+<%- include("partials/footer") %>
